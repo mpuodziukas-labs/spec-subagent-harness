@@ -1,0 +1,32 @@
+{
+  "goal": "One worker is slow",
+  "max_turns": 1,
+  "char_budget": 64,
+  "subtasks": [
+    {
+      "id": "a",
+      "domain": "lookup",
+      "instruction": "Look up owner of R1.",
+      "depends_on": [],
+      "args": {
+        "table": "records.json",
+        "key": "R1",
+        "field": "owner",
+        "delay": 5
+      },
+      "expect": "team-red",
+      "timeout_s": 0.2
+    },
+    {
+      "id": "b",
+      "domain": "count",
+      "instruction": "Count log lines containing WARN.",
+      "depends_on": [],
+      "args": {
+        "file": "events.log",
+        "pattern": "WARN"
+      },
+      "expect": "3"
+    }
+  ]
+}

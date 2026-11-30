@@ -1,0 +1,19 @@
+{
+  "goal": "Oversize instruction",
+  "max_turns": 2,
+  "char_budget": 64,
+  "subtasks": [
+    {
+      "id": "a",
+      "domain": "lookup",
+      "instruction": "pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad pad ",
+      "depends_on": [],
+      "args": {
+        "table": "records.json",
+        "key": "R1",
+        "field": "owner"
+      },
+      "expect": "team-red"
+    }
+  ]
+}

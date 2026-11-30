@@ -1,0 +1,29 @@
+
+==================================== ERRORS ====================================
+_____________________ ERROR collecting tests/test_gate.py ______________________
+ImportError while importing test module '<repo>/tests/test_gate.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<python>/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_gate.py:15: in <module>
+    from harness.engine import compute_waves, run_spec, sequential_waves  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'harness.engine'
+____________________ ERROR collecting tests/test_hostile.py ____________________
+ImportError while importing test module '<repo>/tests/test_hostile.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<python>/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_hostile.py:11: in <module>
+    from harness.engine import run_spec  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'harness.engine'
+=========================== short test summary info ============================
+ERROR tests/test_gate.py
+ERROR tests/test_hostile.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 0.10s

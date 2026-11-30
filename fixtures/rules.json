@@ -1,0 +1,5 @@
+{
+  "port_range": {"min": 1024, "max": 65535},
+  "replica_count": {"min": 2, "max": 9},
+  "name_length": {"min": 3, "max": 32}
+}

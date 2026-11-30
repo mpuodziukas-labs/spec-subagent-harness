@@ -1,0 +1,59 @@
+{
+  "goal": "Diamond graph",
+  "max_turns": 3,
+  "char_budget": 64,
+  "subtasks": [
+    {
+      "id": "a",
+      "domain": "lookup",
+      "instruction": "Look up region of R1.",
+      "depends_on": [],
+      "args": {
+        "table": "records.json",
+        "key": "R1",
+        "field": "region"
+      },
+      "expect": "eu-1"
+    },
+    {
+      "id": "b",
+      "domain": "count",
+      "instruction": "Count log lines containing INFO.",
+      "depends_on": [
+        "a"
+      ],
+      "args": {
+        "file": "events.log",
+        "pattern": "INFO"
+      },
+      "expect": "4"
+    },
+    {
+      "id": "c",
+      "domain": "count",
+      "instruction": "Count log lines containing heartbeat.",
+      "depends_on": [
+        "a"
+      ],
+      "args": {
+        "file": "events.log",
+        "pattern": "heartbeat"
+      },
+      "expect": "2"
+    },
+    {
+      "id": "d",
+      "domain": "rule",
+      "instruction": "Check 1023 against port_range.",
+      "depends_on": [
+        "b",
+        "c"
+      ],
+      "args": {
+        "rule": "port_range",
+        "value": 1023
+      },
+      "expect": "violation"
+    }
+  ]
+}

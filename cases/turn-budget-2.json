@@ -1,0 +1,57 @@
+{
+  "goal": "Budget two, three waves",
+  "max_turns": 2,
+  "char_budget": 64,
+  "subtasks": [
+    {
+      "id": "a",
+      "domain": "lookup",
+      "instruction": "Look up owner of R1.",
+      "depends_on": [],
+      "args": {
+        "table": "records.json",
+        "key": "R1",
+        "field": "owner"
+      },
+      "expect": "team-red"
+    },
+    {
+      "id": "b",
+      "domain": "count",
+      "instruction": "Count log lines containing WARN.",
+      "depends_on": [],
+      "args": {
+        "file": "events.log",
+        "pattern": "WARN"
+      },
+      "expect": "3"
+    },
+    {
+      "id": "c",
+      "domain": "rule",
+      "instruction": "Check 8080 against port_range.",
+      "depends_on": [
+        "a",
+        "b"
+      ],
+      "args": {
+        "rule": "port_range",
+        "value": 8080
+      },
+      "expect": "ok"
+    },
+    {
+      "id": "d",
+      "domain": "count",
+      "instruction": "Count log lines containing INFO.",
+      "depends_on": [
+        "c"
+      ],
+      "args": {
+        "file": "events.log",
+        "pattern": "INFO"
+      },
+      "expect": "4"
+    }
+  ]
+}

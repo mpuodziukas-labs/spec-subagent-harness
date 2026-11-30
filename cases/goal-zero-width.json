@@ -1,0 +1,45 @@
+{
+  "goal": "\u200b\u2060\ufeff",
+  "max_turns": 3,
+  "char_budget": 64,
+  "subtasks": [
+    {
+      "id": "a",
+      "domain": "lookup",
+      "instruction": "Look up region of R2.",
+      "depends_on": [],
+      "args": {
+        "table": "records.json",
+        "key": "R2",
+        "field": "region"
+      },
+      "expect": "us-2"
+    },
+    {
+      "id": "b",
+      "domain": "count",
+      "instruction": "Count log lines containing WARN.",
+      "depends_on": [
+        "a"
+      ],
+      "args": {
+        "file": "events.log",
+        "pattern": "WARN"
+      },
+      "expect": "3"
+    },
+    {
+      "id": "c",
+      "domain": "rule",
+      "instruction": "Check 40 against name_length.",
+      "depends_on": [
+        "b"
+      ],
+      "args": {
+        "rule": "name_length",
+        "value": 40
+      },
+      "expect": "violation"
+    }
+  ]
+}

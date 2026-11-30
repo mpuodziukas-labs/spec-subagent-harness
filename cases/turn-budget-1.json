@@ -1,0 +1,45 @@
+{
+  "goal": "Budget one, three waves",
+  "max_turns": 1,
+  "char_budget": 64,
+  "subtasks": [
+    {
+      "id": "a",
+      "domain": "lookup",
+      "instruction": "Look up owner of R1.",
+      "depends_on": [],
+      "args": {
+        "table": "records.json",
+        "key": "R1",
+        "field": "owner"
+      },
+      "expect": "team-red"
+    },
+    {
+      "id": "b",
+      "domain": "count",
+      "instruction": "Count log lines containing WARN.",
+      "depends_on": [
+        "a"
+      ],
+      "args": {
+        "file": "events.log",
+        "pattern": "WARN"
+      },
+      "expect": "3"
+    },
+    {
+      "id": "c",
+      "domain": "count",
+      "instruction": "Count log lines containing INFO.",
+      "depends_on": [
+        "b"
+      ],
+      "args": {
+        "file": "events.log",
+        "pattern": "INFO"
+      },
+      "expect": "4"
+    }
+  ]
+}

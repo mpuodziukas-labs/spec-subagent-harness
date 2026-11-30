@@ -1,0 +1,30 @@
+{
+  "goal": "Echo of the instruction is not an answer",
+  "max_turns": 1,
+  "char_budget": 64,
+  "subtasks": [
+    {
+      "id": "a",
+      "domain": "lookup",
+      "instruction": "The owner of R1 is team-zzz.",
+      "depends_on": [],
+      "args": {
+        "table": "records.json",
+        "key": "R1",
+        "field": "owner"
+      },
+      "expect": "team-zzz"
+    },
+    {
+      "id": "b",
+      "domain": "count",
+      "instruction": "Count log lines containing WARN.",
+      "depends_on": [],
+      "args": {
+        "file": "events.log",
+        "pattern": "WARN"
+      },
+      "expect": "3"
+    }
+  ]
+}

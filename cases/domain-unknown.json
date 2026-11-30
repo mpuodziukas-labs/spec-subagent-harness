@@ -1,0 +1,19 @@
+{
+  "goal": "Unknown domain",
+  "max_turns": 2,
+  "char_budget": 64,
+  "subtasks": [
+    {
+      "id": "a",
+      "domain": "summarize",
+      "instruction": "Look up owner of R1.",
+      "depends_on": [],
+      "args": {
+        "table": "records.json",
+        "key": "R1",
+        "field": "owner"
+      },
+      "expect": "team-red"
+    }
+  ]
+}

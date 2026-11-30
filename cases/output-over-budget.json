@@ -1,0 +1,30 @@
+{
+  "goal": "Output longer than budget",
+  "max_turns": 1,
+  "char_budget": 40,
+  "subtasks": [
+    {
+      "id": "a",
+      "domain": "lookup",
+      "instruction": "Look up note of R3.",
+      "depends_on": [],
+      "args": {
+        "table": "records.json",
+        "key": "R3",
+        "field": "note"
+      },
+      "expect": "long-note-abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij"
+    },
+    {
+      "id": "b",
+      "domain": "count",
+      "instruction": "Count log lines containing WARN.",
+      "depends_on": [],
+      "args": {
+        "file": "events.log",
+        "pattern": "WARN"
+      },
+      "expect": "3"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "goal": "Unknown dependency",
+  "max_turns": 2,
+  "char_budget": 64,
+  "subtasks": [
+    {
+      "id": "a",
+      "domain": "lookup",
+      "instruction": "Look up owner of R1.",
+      "depends_on": [
+        "zz"
+      ],
+      "args": {
+        "table": "records.json",
+        "key": "R1",
+        "field": "owner"
+      },
+      "expect": "team-red"
+    }
+  ]
+}
