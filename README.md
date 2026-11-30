@@ -79,6 +79,10 @@ Cross-cutting checks in `verify.py`: no subtask starts before its dependencies f
 
 A run with any non-ok subtask is FAIL. Finished results stay in the report next to the failed ids.
 
+## Honesty Statement
+
+All data and specs here are synthetic and were written for this repository. The workers are plain scripts: no model, no network, no API key. The turn counts, `VERIFY` count and mutant count above are the printed output of the commands shown, nothing more. No production or client data was used.
+
 ## Limitations
 
 - The workers are scripts, not models. Nothing here measures model quality, tokens or cost, and a model-driven worker could fail in ways a script cannot.
