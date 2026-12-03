@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT))
 from harness.engine import run_spec  # noqa: E402
 from harness import checkpoint  # noqa: E402
 
-ZW = "​"
+ZW = "\u200b"
 
 
 def st(i="a", **over):
@@ -51,7 +51,7 @@ def test_empty_subtask_list_and_blank_text():
     sp(subtasks="x"), sp([5]), sp([st(id=5)]), sp([st(depends_on="a")]),
     sp([st(args=[])]), sp([st(expect=None)]), sp([st(expect=True)]),
     sp(extra=1), sp([st(extra=1)]), sp(goal=7),
-    sp([st(id="a" + ZW)]), sp([st(id=" a")]), sp([st(id="a b")]), sp([st(id="")]),
+    sp([st(id="a" + ZW)]), sp([st(id="\u00a0a")]), sp([st(id="a b")]), sp([st(id="")]),
 ])
 def test_wrong_types_and_padded_ids(raw):
     assert code(raw) == "SPEC_TYPE"

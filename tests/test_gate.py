@@ -50,7 +50,7 @@ def test_every_mutant_is_killed():
     last = r.stdout.strip().splitlines()[-1]
     m = re.fullmatch(r"mutants killed (\d+)/(\d+)", last)
     assert m, r.stdout
-    assert m.group(1) == m.group(2) and int(m.group(2)) >= 7, r.stdout
+    assert m.group(1) == m.group(2) and int(m.group(2)) == 44, r.stdout
     assert r.returncode == 0
 
 

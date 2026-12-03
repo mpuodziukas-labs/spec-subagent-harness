@@ -208,7 +208,7 @@ def limit_scenarios():
     check("limit: boolean delay is refused as a worker error", sub_code(mk([lk("a", delay=True, timeout_s=0.3)])) == "WORKER_ERROR")
     path = mk([dict(lk("a"), domain="count", args=dict(file="../fixtures/events.log", pattern="WARN"), expect="3")])
     check("limit: a path outside fixtures/ is refused", sub_code(path) == "WORKER_ERROR")
-    for ch in "⠀ㅤ͏ᅟᅠﾠ":
+    for ch in "\u2800\u3164\u034f\u115f\u1160\uffa0":
         check(f"limit: goal made of U+{ord(ch):04X} is blank", run_spec(mk([lk("a")], goal=ch * 3))["code"] == "SPEC_EMPTY")
 
 

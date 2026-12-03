@@ -85,7 +85,7 @@ def test_timeout_at_the_cap_is_accepted():
     assert run_spec(timeout_spec("60"))["verdict"] == "PASS"
 
 
-@pytest.mark.parametrize("ch", ["⠀", "ㅤ", "͏", "ᅟ", "ᅠ", "ﾠ"])
+@pytest.mark.parametrize("ch", ["\u2800", "\u3164", "\u034f", "\u115f", "\u1160", "\uffa0"])
 def test_blank_looking_fillers_are_blank(ch):
     assert is_blank(ch * 3)
     doc = dict(BASE, goal=ch * 3)

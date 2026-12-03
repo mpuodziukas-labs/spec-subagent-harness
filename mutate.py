@@ -75,7 +75,7 @@ MUTANTS = [
     ("timeout cap removed", "harness/spec.py", "MAX_TIMEOUT_S = 60", "MAX_TIMEOUT_S = float('inf')"),
     ("timeout cap plus one", "harness/spec.py", "MAX_TIMEOUT_S = 60", "MAX_TIMEOUT_S = 61"),
     ("blank filler characters no longer blank", "harness/spec.py", "c in FILLERS or ", ""),
-    ("hangul jungseong and halfwidth fillers no longer blank", "harness/spec.py", "ᅟᅠﾠ\"", "ᅟ\""),
+    ("hangul jungseong and halfwidth fillers no longer blank", "harness/spec.py", "\\u115f\\u1160\\uffa0\"", "\\u115f\""),
     ("checkpoint tolerates boolean turns", "harness/checkpoint.py",
      'or isinstance(body["turns"], bool)', "or False"),
     ("checkpoint tolerates negative turns", "harness/checkpoint.py",

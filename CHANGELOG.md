@@ -3,3 +3,4 @@
 | Date | Change |
 |---|---|
 | 2026-11-29 | Initial: spec validation with eight named codes, wave scheduler, sequential baseline, per-worker timeout and failure isolation, per-domain verifiers, atomic hashed checkpoint with resume, cases, verify.py, mutate.py, hostile tests, CI |
+| 2026-12-02 | Hidden characters in source and tests written as visible escapes; mutant count pinned to 44 in the test |
