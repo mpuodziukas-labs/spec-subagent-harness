@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-13
+- feat: add make targets and spec
+
 | Date | Change |
 |---|---|
 | 2026-11-29 | Initial: spec validation with eight named codes, wave scheduler, sequential baseline, per-worker timeout and failure isolation, per-domain verifiers, atomic hashed checkpoint with resume, cases, verify.py, mutate.py, hostile tests, CI |

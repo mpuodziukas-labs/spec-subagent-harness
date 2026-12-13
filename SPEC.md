@@ -29,3 +29,13 @@ A skeptical reviewer would say: the workers are deterministic scripts, so the re
 - A real worker returns structured or large output; the per-subtask char budget and the string comparison here are too crude, and a verifier that is easy to satisfy lets a wrong answer through. Mitigation: verifiers are per domain and compare against an independent expected value, and a mutant that makes the verifier always true must die.
 - A real dependency graph is deep and narrow, so the wave runner uses as many turns as the baseline. Mitigation: the report prints both counts for every run, including cases where they are equal, so a flat gain is visible instead of hidden.
 - A crash between waves leaves a checkpoint that is half trusted. Mitigation: the checkpoint is written atomically, hashed, and its recorded outputs are re-verified on resume; a tampered or foreign file is refused instead of resumed.
+
+## Commands
+
+| step | command | what it proves |
+|---|---|---|
+| oracle | `python3 verify.py` | runs every case in cases/expected.tsv plus the cross-cutting checks, exits 1 on any miss |
+| tests | `make test` | the steps in the Makefile test target pass; it prints `need: pip install pytest` and exits 1 when pytest is missing |
+| mutants | `make mutants` | exit 1 if any mutant survives or if fewer than 3 are defined |
+| regen | `make regen` | nothing is generated, a cold clone stays clean |
+| check | `make check` | every tracked python file compiles and SPEC.md exists |

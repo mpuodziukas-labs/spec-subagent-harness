@@ -106,3 +106,5 @@ All data and specs here are synthetic and were written for this repository. The 
 - `run.py`, `verify.py`, `mutate.py`: the three commands above
 - `tests/`: pytest wrapper, engine tests, hostile-input tests
 - `SPEC.md`: requirements, steelman, pre-mortem; `RED-RUN-1.txt`: the failing run before the code existed
+
+Requirements: Python 3, pytest
