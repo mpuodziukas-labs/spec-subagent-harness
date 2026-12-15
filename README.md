@@ -20,6 +20,8 @@ To resume, raise `max_turns` in a copy of `cases/turn-budget-1.json` and run `py
 
 `verify.py` runs every case in `cases/expected.tsv` through both runners, checks the order and overlap of recorded events, runs the checkpoint scenarios, and prints `VERIFY N/N` as the last line. It exits 1 on any miss, on an empty or malformed case list, and on a case file that is not listed.
 
+The selftest is `make selftest`, which runs `mutate.py`, the planted-breakage run above.
+
 `mutate.py` copies the source to `.tmp/`, confirms the unmodified copy passes, then applies single-change mutants one at a time and requires `verify.py` to go RED on each. Last line: `mutants killed K/K`.
 
 `run.py` runs one spec and prints both turn counts. Exit 0 only on PASS, 2 on a bad checkpoint path. `verify.py` and `mutate.py` take no arguments and exit 2 with a usage line on any.
