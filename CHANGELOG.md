@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- docs: plain wording in README (2026-12-14)
+
 ## 2026-12-13
 - feat: add make targets and spec
 

@@ -1,6 +1,6 @@
 # spec-subagent-harness
 
-Proves: a spec-driven orchestrator over scripted workers schedules subtasks in dependency waves, enforces its turn budget before every wave, isolates worker failures, verifies every output against an expected value, and reports a turn count for the wave runner and for a one-subtask-per-turn baseline that is counted by running both. Verify in 60s: python3 verify.py
+Shows: a spec-driven orchestrator over scripted workers schedules subtasks in dependency waves, enforces its turn budget before every wave, isolates worker failures, verifies every output against an expected value, and reports a turn count for the wave runner and for a one-subtask-per-turn baseline that is counted by running both. Run it in 60s: python3 verify.py
 
 All data in this repo is synthetic, and the workers are plain scripts. No model is called, no network, no API key.
 
