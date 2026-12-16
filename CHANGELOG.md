@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16
+
+- docs: first-screen if/then block, control map with OSCAL file, plainer README prose
+
 ## Unreleased
 - docs: selftest make target runs mutate.py, named in the README (2026-12-15)
 - docs: plain wording in README (2026-12-14)

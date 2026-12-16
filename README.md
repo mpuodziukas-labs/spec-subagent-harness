@@ -1,6 +1,28 @@
 # spec-subagent-harness
 
-Shows: a spec-driven orchestrator over scripted workers schedules subtasks in dependency waves, enforces its turn budget before every wave, isolates worker failures, verifies every output against an expected value, and reports a turn count for the wave runner and for a one-subtask-per-turn baseline that is counted by running both. Run it in 60s: python3 verify.py
+Shows: a spec-driven orchestrator over scripted workers schedules subtasks in dependency waves. It enforces its turn budget before every wave, isolates worker failures, and verifies every output against an expected value. It reports a turn count for the wave runner and for a one-subtask-per-turn baseline. The baseline is counted by running both. Run it in 60s: python3 verify.py
+
+<!-- if-then:begin sha=4d20f2fd -->
+Fails a wave run when a worker errors and skips the workers that depend on it.
+
+| if | then | expect |
+|---|---|---|
+| you want to see the bundled worker-error case fail with exit 1 | run `python3 run.py cases/worker-error.json` | exit 1, last lines below |
+
+```text
+  c: ok
+  d: skipped DEP_FAILED
+  e: ok
+turns (counted): wave=2 baseline=4
+max concurrent in this run: 3
+```
+
+| caught | limit |
+|---|---|
+| verdict FAIL; b failed WORKER_ERROR; d skipped DEP_FAILED; turns counted wave=2 baseline=4 | Workers are scripts, not models; concurrency is shown on one asyncio loop. |
+
+Exit 1 here is the gate holding this repo's own planted cases. It does not grade any other result.
+<!-- if-then:end -->
 
 All data in this repo is synthetic, and the workers are plain scripts. No model is called, no network, no API key.
 
@@ -18,11 +40,11 @@ python3 run.py cases/turn-budget-1.json --checkpoint ck.json
 
 To resume, raise `max_turns` in a copy of `cases/turn-budget-1.json` and run `python3 run.py <copy> --checkpoint ck.json --resume`. The checkpoint ties to the goal, char budget and subtasks, not to `max_turns`.
 
-`verify.py` runs every case in `cases/expected.tsv` through both runners, checks the order and overlap of recorded events, runs the checkpoint scenarios, and prints `VERIFY N/N` as the last line. It exits 1 on any miss, on an empty or malformed case list, and on a case file that is not listed.
+`verify.py` runs every case in `cases/expected.tsv` through both runners. It checks the order and overlap of recorded events, runs the checkpoint scenarios, and prints `VERIFY N/N` as the last line. It exits 1 on any miss, on an empty or malformed case list, and on a case file that is not listed.
 
 The selftest is `make selftest`, which runs `mutate.py`, the planted-breakage run above.
 
-`mutate.py` copies the source to `.tmp/`, confirms the unmodified copy passes, then applies single-change mutants one at a time and requires `verify.py` to go RED on each. Last line: `mutants killed K/K`.
+`mutate.py` copies the source to `.tmp/` and confirms the unmodified copy passes. Then it applies single-change mutants one at a time and requires `verify.py` to go RED on each. Last line: `mutants killed K/K`.
 
 `run.py` runs one spec and prints both turn counts. Exit 0 only on PASS, 2 on a bad checkpoint path. `verify.py` and `mutate.py` take no arguments and exit 2 with a usage line on any.
 
@@ -77,7 +99,7 @@ VERIFY 70/70
 | CHECKPOINT_MISSING | `--resume` with no readable checkpoint file |
 | CHECKPOINT_PATH | `--checkpoint` names a directory, or a folder that does not exist or is not writable; `run.py` exits 2 |
 
-Cross-cutting checks in `verify.py`: no subtask starts before its dependencies finish (logical event order); every start of a multi-subtask wave precedes every finish of that wave; the baseline never overlaps; turn events never exceed `max_turns`; every subtask marked ok has an output equal to its `expect`; baseline and wave outputs are equal on clean cases; clean cases do not share one constant turn count.
+Cross-cutting checks in `verify.py`: no subtask starts before its dependencies finish (logical event order). Every start of a multi-subtask wave precedes every finish of that wave. The baseline never overlaps. Turn events never exceed `max_turns`. Every subtask marked ok has an output equal to its `expect`. Baseline and wave outputs are equal on clean cases. Clean cases do not share one constant turn count.
 
 A run with any non-ok subtask is FAIL. Finished results stay in the report next to the failed ids.
 
@@ -94,7 +116,7 @@ All data and specs here are synthetic and were written for this repository. The 
 - Cases, fixtures, expected values and mutants share one author and the same blind spots.
 - Verifiers compare strings against an expected value in the spec. They do not judge free-form output.
 - The checkpoint hash is an unkeyed SHA-256. It catches accidental damage and naive edits. Anyone who can write the file can recompute the hash, so it is not authentication, and a forged file can reset the recorded turn count.
-- The sequential baseline always runs every subtask, even when the wave run stopped at `TURN_BUDGET`, so its workers run a second time and its turn count ignores the budget.
+- The sequential baseline always runs every subtask, even when the wave run stopped at `TURN_BUDGET`. Its workers run a second time, and its turn count ignores the budget.
 - A worker timeout stops waiting for the worker; scripted workers are cancellable, an arbitrary external process would need its own kill path.
 
 ## Layout
